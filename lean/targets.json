@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "6b6dbf5a1cf336c01e04b20de2cbaf32d536998115ec44085e3bc0408998c0ce",
       "source": {
-        "revision": "2c8fef89ffcaf3c62f16b0c8fb685a4914b1e5b9",
+        "revision": "ea9e00a73bcfed9ea404d64220c2f3fc6fcef6a0",
         "path": "README.md",
-        "sha256": "6840d89d38bdf850fcfcd8d2b3cf8a841e135feb3e68df34dc148e831009bd92",
+        "sha256": "847af0d67708f11b79965cfead970dfc926925fbf262b2281faebe7cf1e538da",
         "authors": [
           "Harry S. Vandiver"
         ],
