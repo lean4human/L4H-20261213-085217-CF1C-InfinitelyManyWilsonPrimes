@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-085217-CF1C-InfinitelyManyWilsonPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6b6dbf5a1cf336c01e04b20de2cbaf32d536998115ec44085e3bc0408998c0ce",
+      "source": {
+        "revision": "2c8fef89ffcaf3c62f16b0c8fb685a4914b1e5b9",
+        "path": "README.md",
+        "sha256": "6840d89d38bdf850fcfcd8d2b3cf8a841e135feb3e68df34dc148e831009bd92",
+        "authors": [
+          "Harry S. Vandiver"
+        ],
+        "locator": "Sondow, section 1, page 2, the quotation attributed to Vandiver about the infinitude of Wilson primes. Formal Conjectures, Wilson primes, introduction and theorem on infinitude.",
+        "prior_credit": "Mathews recorded the cases 5 and 13 in Example 15. Goldberg discovered the third example, 563. Costa, Gerbicz, and Harvey reported the exhaustive search below twenty trillion."
+      },
+      "reading": {
+        "en": {
+          "statement": "A Wilson prime is a prime $p$ such that $p^2 \\mid (p-1)!+1$. Are there infinitely many Wilson primes?",
+          "title": "Infinitude of Wilson primes",
+          "value": "Wilson’s theorem gives a congruence modulo every prime. This question asks whether its lift to the square of the prime holds for infinitely many primes."
+        },
+        "zh": {
+          "statement": "素数 $p$ 满足 $p^2 \\mid (p-1)!+1$ 时，称它为 Wilson 素数。Wilson 素数是否有无穷多个？",
+          "title": "Wilson 素数的无穷性",
+          "value": "Wilson 定理给出对每个素数都成立的同余式。本题问将模数提升到素数平方后，是否仍有无穷多个素数满足该同余式。"
+        }
+      }
+    }
+  }
 }
