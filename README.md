@@ -1,3 +1,19 @@
+# Infinitude of Wilson primes
+
+## Original statement
+
+A Wilson prime is a prime $p$ such that $p^2 \mid (p-1)!+1$. Are there infinitely many Wilson primes?
+
+## Source or original work
+
+The Formal Conjectures Authors, Wilson primes, introduction and the infinitude conjecture. Jonathan Sondow records Harry S. Vandiver’s earlier formulation in section 1 of his paper on Lerch and Wilson quotients.
+
+## Definitions and assumptions
+
+The variable $p$ ranges over natural numbers. The Wilson prime condition requires primality and the congruence $(p-1)! \equiv -1 \pmod{p^2}$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
