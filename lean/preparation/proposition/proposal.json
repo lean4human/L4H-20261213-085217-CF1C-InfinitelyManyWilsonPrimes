@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The variable $p$ ranges over natural numbers.",
+      "id": "natural-domain",
+      "lean_fragment": "p : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "素数 $p$ 满足 $p^2 \\mid (p-1)!+1$ 时，称它为 Wilson 素数。",
+      "id": "wilson-prime-definition",
+      "lean_fragment": "Nat.Prime p ∧ p ^ 2 ∣ (p - 1).factorial + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Wilson prime condition requires primality and the congruence $(p-1)! \\equiv -1 \\pmod{p^2}$.",
+      "id": "equivalent-congruence",
+      "lean_fragment": "Nat.Prime p ∧ p ^ 2 ∣ (p - 1).factorial + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Wilson 素数是否有无穷多个？",
+      "id": "infinitude",
+      "lean_fragment": "Set.Infinite {p : ℕ | Nat.Prime p ∧ p ^ 2 ∣ (p - 1).factorial + 1}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ea9e00a73bcfed9ea404d64220c2f3fc6fcef6a0",
+  "reading": {
+    "en": {
+      "contribution": "This entry states the infinitude question in Chinese and English and records a closed Lean proposition whose proof would give Wilson primes above every natural bound and whose disproof would give a finite set of Wilson primes.",
+      "credit": "Sondow quotes Harry S. Vandiver’s formulation through Des MacHale and dates the remark to 1955. Mathews recorded 5 and 13 in 1892, Goldberg published the third example 563 in 1953, and Costa, Gerbicz, and Harvey checked the primes below 20 trillion. The Formal Conjectures authors supplied the Lean formulation used here.",
+      "motivation": "For every prime, Wilson’s theorem says that the factorial of its predecessor plus one is divisible by the prime. The conjecture asks whether divisibility by the square of that prime occurs infinitely often.",
+      "statement": "A Wilson prime is a prime $p$ such that $p^2 \\mid (p-1)!+1$. Are there infinitely many Wilson primes?",
+      "title": "Infinitude of Wilson primes"
+    },
+    "zh": {
+      "contribution": "本条目提供双语题面和闭合的 Lean 命题。证明原命题会给出任意自然数界以上存在 Wilson 素数的结论，证明其否定会给出这类素数只有有限多个的结论。",
+      "credit": "Sondow 经 Des MacHale 转引 Harry S. Vandiver 的提问，并将这段话记为 1955 年。Mathews 于 1892 年记录 5 和 13，Goldberg 于 1953 年发表第三个例子 563，Costa、Gerbicz 和 Harvey 检查了小于二十万亿的素数。本站目标沿用 Formal Conjectures 作者组给出的 Lean 表述。",
+      "motivation": "Wilson 定理说明，对每个素数，该素数减一的阶乘再加一，一定能被该素数整除。猜想问这个数能被该素数的平方整除的情况是否有无穷多次。",
+      "statement": "素数 $p$ 满足 $p^2 \\mid (p-1)!+1$ 时，称它为 Wilson 素数。Wilson 素数是否有无穷多个？",
+      "title": "Wilson 素数的无穷性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-085217-CF1C-InfinitelyManyWilsonPrimes",
+  "review_scope": {
+    "boundary_cases": "p=0 和 p=1 由素性条件排除，其中 p=1 的平方确实整除 0!+1。最小素数 p=2 使 1!+1=2，模 4 的余数为 2。p=3 使 2!+1=3，模 9 的余数为 3。",
+    "correspondence": {
+      "conclusion": "Set.Infinite 断言满足该定义的自然数构成无穷集。由于每个有界自然数集有限，等价的量词形式是对每个自然数 B，存在 p>B，且 p 为素数并满足平方整除。",
+      "correspondence": "将上游集合内的 IsWilsonPrime 展开，并把 p.Prime 写成 Nat.Prime p，得到冻结 Target.lean 中 wishpool_target_prop 的命题体。双语题面的整除写法与双语假设中的整数同余写法逐项等价。",
+      "definitions": "对素数 p，令 A=(p−1)!+1。Wilson 定理给出 p∣A，因此 Wilson 商 Wₚ=A/p 是整数。由 A=pWₚ 且 p>0，p∣Wₚ 等价于 p²∣A，也等价于 (p−1)! 在模 p² 下与 −1 同余。",
+      "hypotheses": "每个集合成员独立满足 Nat.Prime p 和平方整除。原文允许所有素数。奇素数限制属于 Sondow 后文的 Lerch 商内容，冻结目标对 p=2 直接检查 Wilson 条件。",
+      "reviewer": "site-review-Z6y1S4kOWbKF7xqCJSXyDtt4XfQ_bIBeICdruFxdqj8",
+      "scope": "本条固定 Vandiver 引语所问的无穷性。Mathews 第 318 页例 15 中关于寻找规则的提问、Sondow 的 Lerch 素数问题和有限搜索各自有独立的数学结论。 [Mathews](https://archive.org/details/theoryofnumbersp00math/page/318/) · [Sondow](https://arxiv.org/html/1110.3113v5)",
+      "source_statement": "Sondow 在 arXiv:1110.3113v5 第 1 节第 2 页先定义 Wilson 素数，再引述 Vandiver 的无穷性问题。Formal Conjectures 固定版第 23–24、37–44 行给出同一定义和无穷性猜想。 [Sondow](https://arxiv.org/html/1110.3113v5#Ch0.S1.p5.2.1) · [固定 Lean 来源](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/WilsonPrime.lean#L20-L44)"
+    },
+    "dependencies": "冻结原件只导入 Mathlib，使用自然数素性、减法、阶乘、平方、整除、集合与 Set.Infinite。Wilson 定理只在从 Sondow 的商定义推导等价时使用。目标文件的 SHA-256 与审核坐标一致。本地检查了源代码对应关系与 KaTeX 渲染。",
+    "domains": "候选 p 的类型为 ℕ。Nat.Prime 蕴含 p≥2，因此对任一集合成员，自然数减法 p−1 与通常的整数差一致，阶乘是从 1 到 p−1 的乘积。自然数上的平方整除等价于相应整数的整除。",
+    "nonvacuity": "p=5 时 4!+1=25，整除条件成立。p=7 时 6!+1=721≡35 模 49，说明素性本身仍不足以推出集合成员资格。5、13、563 提供有限个成员，无穷性要求能越过任意给定界。",
+    "preparer": "site-publication-ea9e00a73bcfed9ea404d64220c2f3fc6fcef6a0",
+    "reviewer": "site-review-Z6y1S4kOWbKF7xqCJSXyDtt4XfQ_bIBeICdruFxdqj8",
+    "source_sha256": "847af0d67708f11b79965cfead970dfc926925fbf262b2281faebe7cf1e538da",
+    "target_digest": "6b6dbf5a1cf336c01e04b20de2cbaf32d536998115ec44085e3bc0408998c0ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harry S. Vandiver"
+    ],
+    "locator": "Sondow, section 1, page 2, the quotation attributed to Vandiver about the infinitude of Wilson primes. Formal Conjectures, Wilson primes, introduction and theorem on infinitude.",
+    "path": "README.md",
+    "prior_credit": "Mathews recorded the cases 5 and 13 in Example 15. Goldberg discovered the third example, 563. Costa, Gerbicz, and Harvey reported the exhaustive search below twenty trillion.",
+    "revision": "ea9e00a73bcfed9ea404d64220c2f3fc6fcef6a0",
+    "sha256": "847af0d67708f11b79965cfead970dfc926925fbf262b2281faebe7cf1e538da"
+  },
+  "source_digest": "847af0d67708f11b79965cfead970dfc926925fbf262b2281faebe7cf1e538da",
+  "sources": {
+    "README.md": {
+      "sha256": "847af0d67708f11b79965cfead970dfc926925fbf262b2281faebe7cf1e538da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nSet.Infinite {p : ℕ | Nat.Prime p ∧ p ^ 2 ∣ (p - 1).factorial + 1}\n)\n",
+    "state": "preparing",
+    "target_digest": "6b6dbf5a1cf336c01e04b20de2cbaf32d536998115ec44085e3bc0408998c0ce"
+  },
+  "target_id": "proposition"
+}
