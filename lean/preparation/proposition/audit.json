@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 的自然数减法对 p=0 返回 0。素性条件已排除 p=0 和 p=1，截断减法不会引入边界成员。",
+      "clause": "natural-domain",
+      "conclusion": "这一子句固定被计数对象的定义域和集合元素类型，最终断言施加于由此形成的集合。",
+      "definitions": "ℕ 表示从 0 开始的自然数。原文候选为素数，因此它们可完整放入这个类型。",
+      "dependencies": "领域对应使用 Mathlib 的 ℕ、Nat.Prime 和自然数减法，以及素数至少为 2 的性质。",
+      "hypotheses": "成员条件含 Nat.Prime p，故任一成员皆有 p≥2，阶乘的参数 p−1 至少为 1。",
+      "nonvacuity": "自然数域同时包含 5、13、563 这三个满足成员谓词的候选，也包含可验证不属于该集合的素数 2。",
+      "quantifiers": "集合构造式绑定所有自然数 p，逐个判定成员资格，目标中没有待外部指定的 p。",
+      "scope_and_credit": "定义域来自上游 IsWilsonPrime 的显式参数 p : ℕ，也与 Sondow 第 1 节采用的通常正素数一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=1 有 1∣(0!+1)，因此需要独立的素性条件。p=2 为素数，直接计算得到 1!+1=2，平方 4 整除 2 的条件失败。",
+      "clause": "wilson-prime-definition",
+      "conclusion": "该合取精确给出 Wilson 素数的集合成员资格，上游命名谓词展开后就是冻结式中的合取。",
+      "definitions": "令 A=(p−1)!+1。平方整除表示存在自然数 k 使 A=p²k，右侧的阶乘先作用于 p−1。",
+      "dependencies": "使用 Nat.Prime、Nat.factorial、自然数平方、加法和整除的通常定义，无需为集合另设一个 Wilson 谓词。",
+      "hypotheses": "Nat.Prime p 与整除条件同时成立时，p 才属于该集合。p 的素性也保证 A/p 是 Wilson 定理给出的整数。",
+      "nonvacuity": "p=5 的 A=25 给出乘数 k=1。p=7 的 A=721 在模 49 下余 35，表明平方整除给出实质限制。",
+      "quantifiers": "对每个候选 p 检查同一个合取命题。抽出整除定义时，乘数可以随 p 改变。",
+      "scope_and_credit": "本定义见 Formal Conjectures 第 37–39 行。Mathews 例 15 记录的 5 和 13 是这项平方同余的早期实例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=2 时模数为 4，1!≡1，而右边 −1≡3 模 4。模数 p² 的计算排除这个最小素数。",
+      "clause": "equivalent-congruence",
+      "conclusion": "将 −1 移至左侧转成整除后，非负的差值和正模数使整数整除与冻结式使用的自然数整除相同。",
+      "definitions": "在整数中，对 m=p²>0，(p−1)!≡−1 模 m 当且仅当 m 整除两边之差 (p−1)!+1。",
+      "dependencies": "同余与整除的改写只用剩余类的定义。连接 Sondow 的商时另用 Wilson 定理保证 Wₚ 为整数，再从等式 A=pWₚ 消去一因子 p。",
+      "hypotheses": "素性保证 p≥2，故模数为正，阶乘输入取通常差 p−1，差值 (p−1)!+1 是非负整数。",
+      "nonvacuity": "p=5 有 4!=24≡−1 模 25。该同余的确能成立，并且比 Wilson 定理给出的模 5 同余更强。",
+      "quantifiers": "等价关系逐个应用于任一素数 p，同余式的模数由该候选本身决定为 p²。",
+      "scope_and_credit": "Sondow 第 1 节用 A≡0 模 p² 写超同余。Costa、Gerbicz 和 Harvey 第 1 节直接用阶乘与 −1 模 p² 同余。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若共同上界是 563，则 B=563 就使上界以上的存在性断言失败，虽然 563 本身满足成员条件。",
+      "clause": "infinitude",
+      "conclusion": "肯定方向是 Wilson 素数集合无穷。否定方向是在自然数中该集合有限，等价于存在一个共同上界。",
+      "definitions": "Set.Infinite 表示集合的非有限性。任何有界自然数子集包含于有限初始段，任何有限自然数集都有共同上界。",
+      "dependencies": "上游无穷性声明对 IsWilsonPrime 取集合后使用 Set.Infinite。展开同一成员谓词即可对照目标，数学上用到自然数有限集有界的性质。",
+      "hypotheses": "无穷性断言在闭合命题中无额外假设。集合内部沿用同一素性和平方整除条件筛选候选。",
+      "nonvacuity": "三个已知例子分别通过平方整除。Costa 等人的搜索给出到指定上界的成员信息，任意界以上仍需相应的存在性结论。",
+      "quantifiers": "对每个自然数界 B 均须存在某个素数 p>B 满足平方整除。p 可随 B 变化。",
+      "scope_and_credit": "Vandiver 的无穷性问句由 Sondow 经 MacHale 转引。固定 Formal Conjectures 声明承载同一正向命题，并将其列为开放。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35c0da8cf1babd08893b58177f76fae2233ff6acc81f077604d3a3da792c1d4d",
+  "repository": "lean4human/L4H-20261213-085217-CF1C-InfinitelyManyWilsonPrimes",
+  "reviewer_operation": "site-review-Z6y1S4kOWbKF7xqCJSXyDtt4XfQ_bIBeICdruFxdqj8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "历史归功的证据沿 Sondow arXiv:1110.3113v5 第 1 节第 2 页和参考文献 [22] 回到 Des MacHale 1993 年书第 140 页所转引的 Vandiver。原句为 “It is not known if there are infinitely many Wilson primes.” Sondow 将引语记为 1955 年。管理详情的 origin.sourceYear=2012 是所引存档版本的年份。Vandiver 的 1955 年论文《Divisibility problems in number theory》题录可核，原话在该论文的页次和最早提出年份仍待核。Mathews 1892 年原页已核对例 15，原文问的是能否发现寻找这类素数的规则。 [Sondow 引文](https://arxiv.org/html/1110.3113v5#Ch0.S1.p5.2.1) · [Vandiver 题录](https://zbmath.org/3111982) · [Mathews 原页](https://archive.org/details/theoryofnumbersp00math/page/318/)\n\n固定上游提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 WilsonPrime.lean 第 23–24、37–44 行给出定义及无穷性目标，声明标为 research open。输入文件重算的 Git blob 为 05afccf44f48fb4498e02d5bbad246daa0346c10，与原题登记一致。该提交的公开记录日期为 2026-12-12，恰好支持 open-as-of 引文使用的日期。Toshiki Matsusaka、Taichi Miyazaki 和 Shunta Yara 的 2026 年预印本第 3 页把 Wilson 素数列作仅有极少已知例子的同类现象。该段提供近期文献背景，无穷性的开放标记来自固定 Formal Conjectures 声明。 [固定声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/WilsonPrime.lean#L20-L44) · [提交日期](https://github.com/google-deepmind/formal-conjectures/commit/9bc65daced6ad17f08f3fada894af359ce75c38b) · [2026 年预印本，第 3 页](https://arxiv.org/pdf/2604.01578v1#page=3)\n\n书目角色与覆盖范围相符。Sondow 是转引来源和商定义的出处。Formal Conjectures 提供固定形式化及开放状态登记。Mathews 的例 15 为 5 和 13 提供早期书面记录。Sondow 第 1 节第 2 页和 Goldberg 1953 年论文的出版题录支持 Goldberg 发现 563 的归功。Costa、Gerbicz 和 Harvey 的 arXiv:1209.3436v3 第 1 节第 1 页列出 5、13、563，第 2 页记录遍历 p<2×10¹³ 得到的有限范围结论。这几条计算史引文的适用范围均有限，管理详情保留 open-question 与 conjecture，也没有为该精确目标登记完整解答。 [Goldberg](https://doi.org/10.1112/jlms/s1-28.2.252) · [Costa 等人的搜索范围](https://arxiv.org/html/1209.3436v3#S1.p9.1) · [期刊版](https://doi.org/10.1090/S0025-5718-2014-02800-7)\n\n两种语言各自完整陈述同一集合的定义和无穷性。素性条件排除自然数边界，并保证 Wilson 商比较所需的正模数。自然数集合有界当且仅当有限，所以冻结命题的真假覆盖了提问的两个可能结论。冻结 README 的题名、题面、假设和来源字段与同版管理详情一致。用指定 KaTeX 0.19.1 以 strict=error、throwOnError=true 的行内模式逐一渲染英语和中文的题面与假设，共 8 处，通过 8 处。MathML 中的上标 2、整除号 ∣、阶乘括号、同余号 ≡、负号 − 和模数 p² 与原串相符。四条审核锚点来自本版冻结 README 与 Target.lean 的连续原文。",
+  "source_digest": "847af0d67708f11b79965cfead970dfc926925fbf262b2281faebe7cf1e538da",
+  "target_id": "proposition"
+}
